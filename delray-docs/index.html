@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Delray Doc's Fruit & Deli — Fresh sandwiches, deli meats, lobster rolls & full catering. Webster, MA. Call (508) 943-3303.">
+  <title>Delray Doc's Fruit & Deli | Webster, MA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- GOOGLE_ANALYTICS_TAG -->
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES
+    ============================================================ */
+    :root {
+      --cream:        #F5F0E4;
+      --warm-white:   #FDFAF4;
+      --dark-green:   #1B3618;
+      --forest:       #2A5825;
+      --leaf:         #4A9C3F;
+      --yellow:       #F4C118;
+      --yellow-dark:  #D9A90A;
+      --yellow-light: #FDE882;
+      --red:          #C84535;
+      --brown:        #6B4226;
+      --text:         #1A1A1A;
+      --text-mid:     #3E3830;
+      --text-muted:   #6B6254;
+      --border:       rgba(0,0,0,0.08);
+      --font-display: 'Anton', sans-serif;
+      --font-body:    'Nunito', sans-serif;
+      --radius:       10px;
+      --radius-lg:    18px;
+      --shadow:       0 4px 20px rgba(0,0,0,0.10);
+      --shadow-lg:    0 8px 40px rgba(0,0,0,0.15);
+      --transition:   0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 800;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--dark-green);
+      border-color: var(--yellow);
+    }
+    .btn-primary:hover {
+      background: var(--yellow-dark);
+      border-color: var(--yellow-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(244,193,24,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-green {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+    .btn-green:hover {
+      background: var(--dark-green);
+      border-color: var(--dark-green);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(42,88,37,0.4);
+    }
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATIONS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+    }
+    .reveal-l.visible { opacity: 1; transform: translateX(0); }
+    .reveal-r {
+      opacity: 0;
+      transform: translateX(36px);
+      transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+    }
+    .reveal-r.visible { opacity: 1; transform: translateX(0); }
+    .delay-1 { transition-delay: 0.1s !important; }
+    .delay-2 { transition-delay: 0.2s !important; }
+    .delay-3 { transition-delay: 0.3s !important; }
+    .delay-4 { transition-delay: 0.4s !important; }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+    #navbar.scrolled {
+      background: var(--dark-green);
+      padding: 10px 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-logo-fallback {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.88);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--dark-green) !important;
+      padding: 8px 20px;
+      border-radius: var(--radius);
+      font-weight: 800 !important;
+    }
+    .nav-cta:hover {
+      background: var(--yellow-dark) !important;
+      color: var(--dark-green) !important;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2.5px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Mobile nav */
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--dark-green);
+        flex-direction: column;
+        padding: 24px;
+        gap: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1rem; }
+      .hamburger { display: flex; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--dark-green);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://scontent.fluk1-1.fna.fbcdn.net/v/t39.30808-6/538095501_1294330409371943_15577948772609924_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=107&ccb=1-7&_nc_sid=2a1932&_nc_ohc=H5fwFMqC23YQ7kNvwHgm_kZ&_nc_oc=Adr6xnmH-zR5ZM3L0tqHmVGefdJTbeHcNliQTx66X-Pd5Ol_cqDspqydsNnkwOuMJF8&_nc_zt=23&_nc_ht=scontent.fluk1-1.fna&_nc_gid=BPqUcZBVdhUuDOiuyW7Rlg&_nc_ss=7a389&oh=00_Af3g02wezq7Wl6EAXioHbU0WL5MZvaktOs5NriyhzXGmDg&oe=69E6441A'), url('hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.38) saturate(0.8);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(27,54,24,0.55) 0%,
+        rgba(10,20,10,0.7) 60%,
+        rgba(27,54,24,0.8) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 120px 24px 80px;
+      max-width: 900px;
+    }
+    .hero-logo-wrap {
+      margin-bottom: 28px;
+    }
+    .hero-logo {
+      height: 120px;
+      width: auto;
+      object-fit: contain;
+      margin: 0 auto;
+      filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5));
+    }
+    .hero-logo-fallback {
+      display: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244,193,24,0.18);
+      border: 1px solid rgba(244,193,24,0.4);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--yellow-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hero-badge i { font-size: 0.75rem; }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      line-height: 1;
+      color: #fff;
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .hero-title span { color: var(--yellow); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.82);
+      max-width: 600px;
+      margin: 0 auto 36px;
+      font-weight: 600;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 600;
+    }
+    .hero-trust-item i { color: var(--yellow); font-size: 1rem; }
+    .hero-trust-divider {
+      width: 1px; height: 20px;
+      background: rgba(255,255,255,0.2);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll i { font-size: 1.2rem; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ============================================================
+       ANNOUNCEMENT TICKER BANNER
+    ============================================================ */
+    #announcements {
+      background: var(--yellow);
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 40px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--dark-green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-right: 2px solid rgba(27,54,24,0.2);
+      flex-shrink: 0;
+    }
+    .ticker-item i { font-size: 1rem; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SPECIALS SECTION
+    ============================================================ */
+    #specials {
+      padding: 88px 0;
+      background: var(--warm-white);
+    }
+    .specials-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .special-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid var(--border);
+    }
+    .special-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .special-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .special-card-body {
+      padding: 20px 22px;
+    }
+    .special-tag {
+      display: inline-block;
+      background: var(--yellow-light);
+      color: var(--brown);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+    .special-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .special-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .special-price {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--forest);
+      letter-spacing: 0.04em;
+    }
+    .special-price small {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    /* Featured lobster card */
+    .special-card.featured {
+      background: var(--dark-green);
+      border-color: transparent;
+    }
+    .special-card.featured .special-tag {
+      background: rgba(244,193,24,0.25);
+      color: var(--yellow-light);
+    }
+    .special-card.featured h3 { color: #fff; }
+    .special-card.featured p { color: rgba(255,255,255,0.68); }
+    .special-card.featured .special-price { color: var(--yellow); }
+    .special-card.featured .special-price small { color: rgba(255,255,255,0.5); }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about {
+      padding: 96px 0;
+      background: var(--cream);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about-img-stack {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      background: var(--dark-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 4rem;
+    }
+    .about-img-secondary {
+      position: absolute;
+      bottom: -28px; right: -28px;
+      width: 45%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 4px solid var(--warm-white);
+      box-shadow: var(--shadow-lg);
+      background: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-award {
+      position: absolute;
+      top: -16px; left: -16px;
+      background: var(--yellow);
+      border-radius: 50%;
+      width: 100px; height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(244,193,24,0.5);
+      text-align: center;
+      padding: 8px;
+    }
+    .about-award .stars { color: var(--dark-green); font-size: 0.7rem; letter-spacing: 1px; }
+    .about-award .award-title { font-size: 0.55rem; font-weight: 900; color: var(--dark-green); text-transform: uppercase; line-height: 1.2; letter-spacing: 0.05em; }
+    .about-award .award-year { font-family: var(--font-display); font-size: 1rem; color: var(--dark-green); line-height: 1; }
+    .about-content .section-title { color: var(--dark-green); }
+    .about-content p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .stat-item {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--forest);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-secondary { bottom: -20px; right: -12px; }
+    }
+
+    /* ============================================================
+       MENU SECTION
+    ============================================================ */
+    #menu {
+      padding: 96px 0;
+      background: var(--warm-white);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .menu-tab {
+      padding: 10px 22px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .menu-tab:hover {
+      border-color: var(--leaf);
+      color: var(--forest);
+    }
+    .menu-tab.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: grid; }
+
+    /* Sandwiches panel */
+    #panel-sandwiches {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      gap: 12px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .menu-item:hover {
+      border-color: var(--leaf);
+      box-shadow: 0 2px 12px rgba(74,156,63,0.12);
+    }
+    .menu-item-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .menu-item-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+    .menu-item-price {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--forest);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .menu-section-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--dark-green);
+      letter-spacing: 0.05em;
+      grid-column: 1 / -1;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--yellow);
+      margin-top: 12px;
+    }
+    .menu-section-title:first-child { margin-top: 0; }
+    .menu-note {
+      grid-column: 1 / -1;
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      font-weight: 600;
+      border-left: 3px solid var(--leaf);
+    }
+
+    /* Salads + Cold Sides panels */
+    #panel-salads, #panel-sides {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    #panel-catering {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .catering-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      transition: var(--transition);
+    }
+    .catering-card:hover {
+      border-color: var(--leaf);
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+    .catering-card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .catering-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--dark-green);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    .catering-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .catering-card .price-tag {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--forest);
+      letter-spacing: 0.04em;
+    }
+    .catering-card .price-tag small {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .catering-full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 640px) {
+      #panel-sandwiches,
+      #panel-salads,
+      #panel-sides,
+      #panel-catering { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       CATERING FEATURE SECTION
+    ============================================================ */
+    #catering-feature {
+      padding: 96px 0;
+      background: var(--dark-green);
+      position: relative;
+      overflow: hidden;
+    }
+    #catering-feature::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(244,193,24,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .catering-feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .catering-feature-content .section-label { color: var(--yellow-light); }
+    .catering-feature-content .section-title { color: #fff; }
+    .catering-feature-content .section-sub { color: rgba(255,255,255,0.7); max-width: 480px; }
+    .catering-perks {
+      margin: 32px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .catering-perk {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .perk-icon {
+      width: 36px; height: 36px;
+      background: rgba(244,193,24,0.18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .catering-feature-visual {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+    .catering-feature-visual img {
+      width: 100%;
+      border-radius: var(--radius);
+      object-fit: cover;
+    }
+    .catering-visual-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 3.5rem;
+      gap: 12px;
+    }
+    .catering-visual-placeholder p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .catering-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .catering-mini-stat {
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .catering-mini-stat .num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--yellow);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .catering-mini-stat .lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 768px) {
+      .catering-feature-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #gallery {
+      padding: 96px 0;
+      background: var(--cream);
+    }
+    .gallery-header { text-align: center; margin-bottom: 48px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+      background: var(--dark-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--transition);
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.25);
+      font-size: 2rem;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+    .gallery-placeholder p {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+    .gallery-item.tall .gallery-placeholder { aspect-ratio: auto; height: 100%; min-height: 300px; }
+    .gallery-item.wide .gallery-placeholder { aspect-ratio: 2/1; }
+
+    /* FB profile photo — real scraped image */
+    .gallery-item.has-photo { background: #000; }
+
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { grid-column: span 1; }
+      .gallery-item.tall { grid-row: span 1; }
+    }
+
+    /* ============================================================
+       HOURS & LOCATION
+    ============================================================ */
+    #hours {
+      padding: 96px 0;
+      background: var(--warm-white);
+    }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .hours-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .hours-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--dark-green);
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hours-card h3 i { color: var(--leaf); font-size: 1.4rem; }
+    .hours-list { display: flex; flex-direction: column; gap: 10px; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+    }
+    .hours-row:nth-child(odd) { background: var(--cream); }
+    .hours-row .day { font-weight: 700; color: var(--text-mid); }
+    .hours-row .time { font-weight: 800; color: var(--forest); }
+    .hours-row.today { background: rgba(74,156,63,0.12); }
+    .hours-row.today .day { color: var(--forest); }
+
+    .contact-card {
+      background: var(--dark-green);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      color: #fff;
+    }
+    .contact-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: #fff;
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 18px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: rgba(244,193,24,0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .contact-item-text a,
+    .contact-item-text span {
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      transition: color 0.2s;
+    }
+    .contact-item-text a:hover { color: var(--yellow); }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      padding: 12px 22px;
+      background: var(--yellow);
+      color: var(--dark-green);
+      font-size: 0.88rem;
+      font-weight: 800;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      letter-spacing: 0.04em;
+    }
+    .map-btn:hover {
+      background: var(--yellow-dark);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 768px) {
+      .hours-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    #cta-banner {
+      padding: 72px 0;
+      background: var(--yellow);
+      text-align: center;
+    }
+    #cta-banner .section-title { color: var(--dark-green); }
+    #cta-banner p { color: var(--brown); font-size: 1.1rem; max-width: 520px; margin: 0 auto 32px; font-weight: 600; }
+    .cta-banner-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-dark {
+      background: var(--dark-green);
+      color: #fff;
+      border-color: var(--dark-green);
+    }
+    .btn-dark:hover {
+      background: var(--forest);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(27,54,24,0.35);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.7);
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 32px;
+    }
+    .footer-brand img {
+      height: 56px;
+      margin-bottom: 16px;
+      filter: brightness(0) invert(1) opacity(0.8);
+    }
+    .footer-brand-fallback {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--yellow);
+      margin-bottom: 16px;
+    }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .footer-social a:hover { background: var(--yellow); color: var(--dark-green); }
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.2s;
+    }
+    .footer-col li a:hover { color: var(--yellow); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+    .footer-bottom a { color: var(--yellow); }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ============================================================
+       MISC
+    ============================================================ */
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(74,156,63,0.12);
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(74,156,63,0.25);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero">
+          <img src="logo.png" alt="Delray Doc's Fruit & Deli" class="nav-logo"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <span class="nav-logo-fallback" style="display:none">DELRAY DOC'S</span>
+        </a>
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#specials">Specials</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#catering-feature">Catering</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="tel:5089433303" class="nav-cta"><i class="fa fa-phone"></i> Order Now</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="Delray Doc's Fruit & Deli" class="hero-logo"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="hero-logo-fallback" style="display:none">
+          <div style="font-family:var(--font-display);font-size:clamp(2rem,6vw,5rem);color:var(--yellow);line-height:1;">DELRAY DOC'S</div>
+          <div style="font-family:var(--font-display);font-size:clamp(1rem,3vw,2rem);color:#fff;letter-spacing:0.2em;">FRUIT &amp; DELI</div>
+        </div>
+      </div>
+
+      <div class="hero-badge">
+        <i class="fa fa-star"></i> Best of 2026 &mdash; BusinessRate Award Winner
+      </div>
+
+      <h1 class="hero-title">Fresh From <span>Our Hands</span><br>To Your Table</h1>
+
+      <p class="hero-subtitle">
+        Webster's neighborhood deli since 2014. Fresh-cut sandwiches, native produce,
+        lobster rolls, and full catering — all made with care.
+      </p>
+
+      <div class="hero-btns">
+        <a href="tel:5089433303" class="btn btn-primary"><i class="fa fa-phone"></i> Call to Order</a>
+        <a href="#catering-feature" class="btn btn-outline"><i class="fa fa-utensils"></i> Catering Info</a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <i class="fa fa-star"></i>
+          <span>98% Recommended · 47 Reviews</span>
+        </div>
+        <div class="hero-trust-divider"></div>
+        <div class="hero-trust-item">
+          <i class="fa fa-map-marker-alt"></i>
+          <span>Webster, MA</span>
+        </div>
+        <div class="hero-trust-divider"></div>
+        <div class="hero-trust-item">
+          <i class="fa fa-clock"></i>
+          <span>Open Daily 9am – 5pm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <i class="fa fa-chevron-down"></i>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TICKER
+  ============================================================ -->
+  <div id="announcements" aria-label="Current specials ticker">
+    <div class="ticker-track">
+      <!-- First pass -->
+      <span class="ticker-item"><i class="fa fa-shrimp"></i> Lobster Rolls — Fresh &amp; Limited &mdash; Ask for Today's Price</span>
+      <span class="ticker-item"><i class="fa fa-fire"></i> Baked Haddock — Daily Special</span>
+      <span class="ticker-item"><i class="fa fa-trophy"></i> Best of 2026 — BusinessRate Award Winner</span>
+      <span class="ticker-item"><i class="fa fa-bread-slice"></i> 28" Super Sub — Starting at $38.99</span>
+      <span class="ticker-item"><i class="fa fa-truck"></i> Catering &amp; Home Delivery — 1 Day Notice</span>
+      <span class="ticker-item"><i class="fa fa-gift"></i> Gift Cards Available</span>
+      <span class="ticker-item"><i class="fa fa-phone"></i> Call (508) 943-3303 to Order</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item"><i class="fa fa-shrimp"></i> Lobster Rolls — Fresh &amp; Limited &mdash; Ask for Today's Price</span>
+      <span class="ticker-item"><i class="fa fa-fire"></i> Baked Haddock — Daily Special</span>
+      <span class="ticker-item"><i class="fa fa-trophy"></i> Best of 2026 — BusinessRate Award Winner</span>
+      <span class="ticker-item"><i class="fa fa-bread-slice"></i> 28" Super Sub — Starting at $38.99</span>
+      <span class="ticker-item"><i class="fa fa-truck"></i> Catering &amp; Home Delivery — 1 Day Notice</span>
+      <span class="ticker-item"><i class="fa fa-gift"></i> Gift Cards Available</span>
+      <span class="ticker-item"><i class="fa fa-phone"></i> Call (508) 943-3303 to Order</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SPECIALS / TODAY'S FEATURES
+  ============================================================ -->
+  <section id="specials">
+    <div class="container">
+      <div class="specials-header reveal">
+        <span class="section-label">What's Good Today</span>
+        <h2 class="section-title">Today's Specials &amp; Features</h2>
+        <p class="section-sub">We rotate our specials based on what's fresh. Check our Facebook or call ahead for daily updates.</p>
+      </div>
+
+      <div class="specials-grid">
+
+        <!-- Lobster Roll — featured -->
+        <div class="special-card featured reveal delay-1">
+          <div class="special-card-img" style="font-size:5rem; background: #0F2010;">🦞</div>
+          <div class="special-card-body">
+            <span class="special-tag">⚡ Limited Daily</span>
+            <h3>Lobster Rolls</h3>
+            <p>Fresh Maine lobster on a toasted roll. Made to order — limited quantities every day. Don't sleep on it.</p>
+            <div class="special-price">Market Price <small>— call ahead</small></div>
+          </div>
+        </div>
+
+        <!-- Baked Haddock -->
+        <div class="special-card reveal delay-2">
+          <div class="special-card-img" style="font-size:4rem; background: #F5F0E4;">🐟</div>
+          <div class="special-card-body">
+            <span class="special-tag">Daily Special</span>
+            <h3>Baked Haddock</h3>
+            <p>Fresh fillet, lightly seasoned and baked. A New England classic — served as the daily catch when available.</p>
+            <div class="special-price">Daily Price <small>— ask when you call</small></div>
+          </div>
+        </div>
+
+        <!-- Super Sub -->
+        <div class="special-card reveal delay-3">
+          <div class="special-card-img" style="font-size:4rem; background: #FDF5E0;">🥖</div>
+          <div class="special-card-body">
+            <span class="special-tag">Party Favorite</span>
+            <h3>28" Super Sub</h3>
+            <p>Our famous party sub built on a 28-inch roll loaded with your choice of Dietz &amp; Watson meats and cheeses. Perfect for any occasion.</p>
+            <div class="special-price">Starting at $38.99</div>
+          </div>
+        </div>
+
+        <!-- Catering promo -->
+        <div class="special-card reveal delay-4">
+          <div class="special-card-img" style="font-size:4rem; background: #F0F5F0;">🍽️</div>
+          <div class="special-card-body">
+            <span class="special-tag">Corporate &amp; Events</span>
+            <h3>Full Catering</h3>
+            <p>From finger sandwiches to full hot entrees. Corporate office delivery or in-home catering available with just 1 day's notice.</p>
+            <div class="special-price">From $3.50/person <small>— contact for quote</small></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-img-stack reveal-l">
+          <!-- Main photo (add catering-photo.jpg to project folder) -->
+          <img src="catering-photo.jpg" alt="Delray Doc's catering setup" class="about-img-main"
+               onerror="this.outerHTML='<div class=\'about-img-main\'><i class=\'fa fa-store\'></i></div>'">
+
+          <!-- Secondary photo -->
+          <img src="team-photo.jpg" alt="Delray Doc's team" class="about-img-secondary"
+               onerror="this.outerHTML='<div class=\'about-img-secondary\' style=\'background:var(--forest)\'></div>'">
+
+          <!-- Award badge -->
+          <div class="about-award">
+            <div class="stars">★★★★★</div>
+            <div class="award-year">2026</div>
+            <div class="award-title">Best of<br>Webster</div>
+          </div>
+        </div>
+
+        <div class="about-content reveal-r">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">A Wonderful Little Store<br>with a Big Heart</h2>
+          <p>
+            Since opening in Webster, MA, Delray Doc's Fruit &amp; Deli has been the neighborhood's go-to for fresh, made-to-order sandwiches, native fruits and vegetables, and a selection of premium Dietz &amp; Watson deli meats you won't find everywhere.
+          </p>
+          <p>
+            We specialize in fresh sandwiches, steaks, chicken, and deli meats — all cut and prepared in-house. Whether you're grabbing a quick lunch sub or planning a corporate catering order for 100 people, we bring the same care and quality to every plate.
+          </p>
+          <p>
+            Named a <strong>Best of 2026</strong> award winner by BusinessRate, we're proud to serve Webster and the surrounding area. Come see why over 2,800 people follow along — and why 98% of our customers recommend us.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item reveal delay-1">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Recommended</div>
+            </div>
+            <div class="stat-item reveal delay-2">
+              <div class="stat-number">2.8K</div>
+              <div class="stat-label">Followers</div>
+            </div>
+            <div class="stat-item reveal delay-3">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Years Open</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MENU
+  ============================================================ -->
+  <section id="menu">
+    <div class="container">
+      <div class="menu-header reveal">
+        <span class="section-label">What We Make</span>
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-sub">Fresh-made every day. Pick your category below and see what we've got.</p>
+      </div>
+
+      <!-- TABS -->
+      <div class="menu-tabs" role="tablist">
+        <button class="menu-tab active" data-tab="sandwiches" role="tab">🥖 Sandwiches</button>
+        <button class="menu-tab" data-tab="salads" role="tab">🥗 Salads</button>
+        <button class="menu-tab" data-tab="sides" role="tab">🥣 Cold Sides</button>
+        <button class="menu-tab" data-tab="catering" role="tab">🍽️ Catering</button>
+      </div>
+
+      <!-- SANDWICHES PANEL -->
+      <div class="menu-panel active" id="panel-sandwiches">
+        <div class="menu-note">
+          Build your own sub with any meat &amp; cheese selection for <strong>$10.99</strong>. Served on your choice of bread with Dietz &amp; Watson premium meats.
+        </div>
+
+        <div class="menu-section-title">Famous Sandwiches</div>
+
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Delray Doc's Italian</div>
+            <div class="menu-item-desc">Capicola, salami, provolone, peppers, oil &amp; vinegar</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Meatball Sandwich</div>
+            <div class="menu-item-desc">House meatballs, marinara, melted cheese</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Chicken Parmesan</div>
+            <div class="menu-item-desc">Breaded chicken, marinara, melted mozzarella</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item" style="background: var(--dark-green); border-color: transparent;">
+          <div>
+            <div class="menu-item-name" style="color:#fff;">🦞 Lobster Roll</div>
+            <div class="menu-item-desc" style="color:rgba(255,255,255,0.6);">Fresh Maine lobster, toasted roll — limited daily</div>
+          </div>
+          <div class="menu-item-price" style="color:var(--yellow);">Market Price</div>
+        </div>
+
+        <div class="menu-section-title">Build Your Own Sub — $10.99</div>
+
+        <div class="menu-item"><div><div class="menu-item-name">Oven Roasted Turkey</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Gourmet Lite Turkey</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Black Pepper Turkey</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Cajun Turkey</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Virginia Baked Ham</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Rosemary Ham</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Hot Peppered Ham</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Roast Beef</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">London Broil</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Corned Beef</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Pastrami</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Honey Barbecue Chicken</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Buffalo Chicken</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Teriyaki Chicken</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Tuna</div></div><div class="menu-item-price">$10.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Ham Capicola</div></div><div class="menu-item-price">$10.99</div></div>
+
+        <div class="menu-section-title">Deli Cuts</div>
+
+        <div class="menu-item"><div><div class="menu-item-name">Hard Salami</div></div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Genoa Salami</div></div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Soppressata</div></div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Pepperoni</div></div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Mortadella</div></div></div>
+        <div class="menu-item"><div><div class="menu-item-name">German Bologna / Kapern Bologna</div></div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Head Cheese</div></div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Olive Loaf / BBQ Loaf</div></div></div>
+      </div>
+
+      <!-- SALADS PANEL -->
+      <div class="menu-panel" id="panel-salads">
+        <div class="menu-note">
+          Fresh-tossed to order. Dressings available: Italian, Ranch, Balsamic, Caesar, and more — ask when you call.
+        </div>
+
+        <div class="menu-section-title">House Salads</div>
+
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Tossed Salad</div>
+            <div class="menu-item-desc">Fresh greens, tomato, cucumber, croutons</div>
+          </div>
+          <div class="menu-item-price">$7.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Julienne Salad</div>
+            <div class="menu-item-desc">Greens with julienned ham, turkey, Swiss &amp; American cheese</div>
+          </div>
+          <div class="menu-item-price">$10.39</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Antipasto Salad</div>
+            <div class="menu-item-desc">Mixed greens, pepperoni, salami, olives, peppers, provolone</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Caesar Salad</div>
+            <div class="menu-item-desc">Romaine, parmesan, croutons, house Caesar dressing</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Grilled Chicken Salad</div>
+            <div class="menu-item-desc">House salad topped with grilled chicken breast</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Buffalo Chicken Salad</div>
+            <div class="menu-item-desc">Crispy buffalo chicken over greens with bleu cheese</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Cranberry Walnut Chicken Salad</div>
+            <div class="menu-item-desc">Chicken salad with dried cranberries, candied walnuts</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Green Salad</div>
+            <div class="menu-item-desc">Simple house greens with your choice of dressing</div>
+          </div>
+          <div class="menu-item-price">$10.99</div>
+        </div>
+      </div>
+
+      <!-- COLD SIDES PANEL -->
+      <div class="menu-panel" id="panel-sides">
+        <div class="menu-note">
+          All cold sides are <strong>homemade Boston-style recipes</strong>. Sold in 5 lb portions — serves approximately 10 people.
+        </div>
+
+        <div class="menu-section-title">Cold Sides (5 lb / ~10 servings)</div>
+
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Cranberry Chicken Salad</div>
+            <div class="menu-item-desc">Homemade, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">White Chicken Salad</div>
+            <div class="menu-item-desc">Homemade, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Macaroni Salad</div>
+            <div class="menu-item-desc">Classic Boston-style, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Tuna Salad</div>
+            <div class="menu-item-desc">Homemade, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Cheese Tortellini</div>
+            <div class="menu-item-desc">In house dressing, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Seafood Salad</div>
+            <div class="menu-item-desc">Fresh, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Homemade Egg Salad</div>
+            <div class="menu-item-desc">Classic recipe, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Red or White Potato Salad</div>
+            <div class="menu-item-desc">Homemade, 5 lb</div>
+          </div>
+          <div class="menu-item-price">$29.99</div>
+        </div>
+      </div>
+
+      <!-- CATERING PANEL -->
+      <div class="menu-panel" id="panel-catering">
+        <div class="menu-note" style="grid-column:1/-1;">
+          All catering orders require <strong>1 day's notice</strong>. Call Darek at <a href="tel:5089433303" style="color:var(--forest);font-weight:800;">(508) 943-3303</a> to place your order or ask any questions.
+        </div>
+
+        <div class="menu-section-title">Sandwich Packages</div>
+
+        <div class="catering-card">
+          <div class="catering-card-icon">🥖</div>
+          <h3>28" Super Sub</h3>
+          <p>Our famous party sub on a 28-inch roll — loaded with Dietz &amp; Watson meats and cheeses. Perfect for any gathering.</p>
+          <div class="price-tag">Starting at $38.99</div>
+        </div>
+
+        <div class="catering-card">
+          <div class="catering-card-icon">🥪</div>
+          <h3>Finger Sandwiches</h3>
+          <p>Ham Salad, Tuna, Egg Salad, Chicken Salad, or Buffalo. Serves 10–12 people per tray.</p>
+          <div class="price-tag">$3.50 <small>per person</small></div>
+        </div>
+
+        <div class="catering-card">
+          <div class="catering-card-icon">🧀</div>
+          <h3>Meat &amp; Cheese Platters</h3>
+          <p>Premium Dietz &amp; Watson deli meats and cheeses, beautifully arranged. Available in three sizes: 15 / 25 / 45 people.</p>
+          <div class="price-tag">From $59.99 <small>/ 15 ppl</small></div>
+        </div>
+
+        <div class="catering-card">
+          <div class="catering-card-icon">🥦</div>
+          <h3>Veggie Platters</h3>
+          <p>Fresh seasonal vegetables — standard or deluxe arrangement with dipping sauces. Great add-on for any event.</p>
+          <div class="price-tag">Standard $45.99 <small>· Deluxe $65.99</small></div>
+        </div>
+
+        <div class="menu-section-title">Hot Entrees (Serves ~10)</div>
+
+        <div class="menu-item"><div><div class="menu-item-name">Sweet &amp; Sour Chicken</div><div class="menu-item-desc">Served with rice and vegetables</div></div><div class="menu-item-price">$189.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Baked Mediterranean Salmon</div><div class="menu-item-desc">Served with rice and veggies</div></div><div class="menu-item-price">$249.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Spinach &amp; Feta Stuffed Sole</div><div class="menu-item-desc">Fresh fillet, stuffed and baked</div></div><div class="menu-item-price">$229.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Chicken Parmesan</div><div class="menu-item-desc">Served with pasta</div></div><div class="menu-item-price">$269.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Spaghetti &amp; Meatballs</div><div class="menu-item-desc">Served with salad and garlic bread</div></div><div class="menu-item-price">$249.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Chicken Fettuccine Alfredo</div><div class="menu-item-desc">Creamy house alfredo sauce</div></div><div class="menu-item-price">$249.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Chicken Marsala</div><div class="menu-item-desc">With mushroom Marsala sauce</div></div><div class="menu-item-price">$249.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Chicken Piccata</div><div class="menu-item-desc">Lemon caper butter sauce</div></div><div class="menu-item-price">$249.99</div></div>
+        <div class="menu-item"><div><div class="menu-item-name">Oven Roasted Chicken</div><div class="menu-item-desc">Roasted potatoes &amp; garden salad</div></div><div class="menu-item-price">$229.99</div></div>
+
+        <div class="catering-card catering-full" style="background:var(--cream); text-align:center;">
+          <div style="font-size:1.5rem; margin-bottom:12px;">🧾</div>
+          <h3 style="color:var(--dark-green);">Sandwich Platters for Delivery</h3>
+          <p style="max-width:460px; margin:0 auto 16px;">Assorted sandwich platters for corporate or home delivery. Starting at <strong>$10.00 per person</strong>. Also available: Fruit, Veggie, or Cheese Platters from <strong>$4.00 per person</strong>.</p>
+          <a href="tel:5089433303" class="btn btn-green" style="margin:0 auto;">
+            <i class="fa fa-phone"></i> Call Darek to Order
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CATERING FEATURE
+  ============================================================ -->
+  <section id="catering-feature">
+    <div class="container">
+      <div class="catering-feature-grid">
+
+        <div class="catering-feature-content reveal-l">
+          <span class="section-label">Full-Service Catering</span>
+          <h2 class="section-title" style="color:#fff;">We Come to You</h2>
+          <p class="section-sub">
+            Corporate lunches, home events, game days, or holiday parties — we handle the food so you can focus on your guests.
+          </p>
+
+          <div class="catering-perks">
+            <div class="catering-perk">
+              <div class="perk-icon"><i class="fa fa-truck"></i></div>
+              Corporate &amp; home delivery available
+            </div>
+            <div class="catering-perk">
+              <div class="perk-icon"><i class="fa fa-calendar-check"></i></div>
+              Only 1 day's notice required
+            </div>
+            <div class="catering-perk">
+              <div class="perk-icon"><i class="fa fa-utensils"></i></div>
+              Full hot entrees, platters &amp; cold sides
+            </div>
+            <div class="catering-perk">
+              <div class="perk-icon"><i class="fa fa-users"></i></div>
+              Scaled from 10 to 100+ guests
+            </div>
+            <div class="catering-perk">
+              <div class="perk-icon"><i class="fa fa-allergies"></i></div>
+              Please inform us of any food allergies
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="tel:5089433303" class="btn btn-primary"><i class="fa fa-phone"></i> Call to Book</a>
+            <a href="mailto:delraydocs@gmail.com" class="btn btn-outline"><i class="fa fa-envelope"></i> Email Us</a>
+          </div>
+        </div>
+
+        <div class="reveal-r">
+          <div class="catering-feature-visual">
+            <!-- Drop catering-photo.jpg into the project folder -->
+            <img src="catering-photo.jpg" alt="Delray Doc's catering event"
+                 onerror="this.outerHTML='<div class=\'catering-visual-placeholder\'><i class=\'fa fa-utensils\'></i><p>Catering Photo</p></div>'">
+            <div class="catering-mini-stats">
+              <div class="catering-mini-stat">
+                <span class="num">$3.50</span>
+                <span class="lbl">Per Person (min)</span>
+              </div>
+              <div class="catering-mini-stat">
+                <span class="num">1</span>
+                <span class="lbl">Day Notice</span>
+              </div>
+              <div class="catering-mini-stat">
+                <span class="num">100+</span>
+                <span class="lbl">Guest Capacity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY
+  ============================================================ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <span class="section-label">Our Place</span>
+        <h2 class="section-title">Fresh Every Day</h2>
+        <p class="section-sub">From the counter to the catering table — a look at what we do.</p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <!-- Slot 1: tall — store exterior or main photo -->
+        <div class="gallery-item tall has-photo reveal">
+          <img src="gallery-1.jpg" alt="Delray Doc's exterior"
+               onerror="this.outerHTML='<div class=\'gallery-placeholder\' style=\'min-height:300px\'><i class=\'fa fa-store\'></i><p>Store Photo</p></div>'">
+        </div>
+
+        <!-- Slot 2: Facebook scraped profile photo -->
+        <div class="gallery-item has-photo reveal delay-1">
+          <img src="https://scontent.fluk1-1.fna.fbcdn.net/v/t39.30808-1/537197310_1294328862705431_9091122567127788446_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=f907e8&_nc_ohc=KMRZcm6wFDYQ7kNvwG87luA&_nc_oc=AdpflyibpdJYr0Y2Fh4w1eQWiM6v4EoGA1Ag43BzAYPF3sH9tiRCkaKAYd47zyf5otA&_nc_zt=24&_nc_ht=scontent.fluk1-1.fna&_nc_gid=BPqUcZBVdhUuDOiuyW7Rlg&_nc_ss=7a389&oh=00_Af0Hk_tnLY6xgG2t7mQvFgYb4VnFQOJuSrz2OdCsfahOgg&oe=69E64353"
+               alt="Delray Doc's logo"
+               onerror="this.outerHTML='<div class=\'gallery-placeholder\'><i class=\'fa fa-sandwich\'></i><p>Food Photo</p></div>'">
+        </div>
+
+        <!-- Slot 3 -->
+        <div class="gallery-item has-photo reveal delay-2">
+          <img src="gallery-2.jpg" alt="Sandwiches"
+               onerror="this.outerHTML='<div class=\'gallery-placeholder\'><i class=\'fa fa-bread-slice\'></i><p>Sandwich Photo</p></div>'">
+        </div>
+
+        <!-- Slot 4: wide — team or catering -->
+        <div class="gallery-item wide has-photo reveal delay-1">
+          <img src="gallery-3.jpg" alt="Catering spread"
+               onerror="this.outerHTML='<div class=\'gallery-placeholder\' style=\'aspect-ratio:2/1\'><i class=\'fa fa-utensils\'></i><p>Catering Photo</p></div>'">
+        </div>
+
+        <!-- Slot 5 -->
+        <div class="gallery-item has-photo reveal delay-2">
+          <img src="gallery-4.jpg" alt="Delray Doc's team"
+               onerror="this.outerHTML='<div class=\'gallery-placeholder\'><i class=\'fa fa-users\'></i><p>Team Photo</p></div>'">
+        </div>
+
+        <!-- Slot 6 -->
+        <div class="gallery-item has-photo reveal delay-3">
+          <img src="gallery-5.jpg" alt="Fresh produce"
+               onerror="this.outerHTML='<div class=\'gallery-placeholder\'><i class=\'fa fa-apple-alt\'></i><p>Produce Photo</p></div>'">
+        </div>
+
+      </div>
+
+      <div style="text-align:center; margin-top:36px;">
+        <a href="https://www.facebook.com/DelrayDocs/" target="_blank" rel="noopener" class="btn btn-green">
+          <i class="fab fa-facebook-f"></i> See More on Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOURS & CONTACT
+  ============================================================ -->
+  <section id="hours">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:52px;" class="reveal">
+        <span class="section-label">Find Us</span>
+        <h2 class="section-title">Hours &amp; Location</h2>
+      </div>
+
+      <div class="hours-grid">
+
+        <div class="hours-card reveal-l">
+          <h3><i class="fa fa-clock"></i> Store Hours</h3>
+          <ul class="hours-list">
+            <li class="hours-row"><span class="day">Monday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+            <li class="hours-row"><span class="day">Tuesday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+            <li class="hours-row"><span class="day">Wednesday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+            <li class="hours-row"><span class="day">Thursday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+            <li class="hours-row"><span class="day">Friday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+            <li class="hours-row"><span class="day">Saturday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+            <li class="hours-row"><span class="day">Sunday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+          </ul>
+          <p style="margin-top:20px; font-size:0.82rem; color:var(--text-muted); font-weight:600;">
+            <i class="fa fa-info-circle" style="color:var(--leaf);"></i>&nbsp; Hours may vary on holidays. Call ahead to confirm.
+          </p>
+        </div>
+
+        <div class="contact-card reveal-r">
+          <h3>Get In Touch</h3>
+          <div class="contact-items">
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa fa-map-marker-alt"></i></div>
+              <div class="contact-item-text">
+                <strong>Address</strong>
+                <span>31 Thompson Rd, Webster, MA 01570</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa fa-phone"></i></div>
+              <div class="contact-item-text">
+                <strong>Phone</strong>
+                <a href="tel:5089433303">(508) 943-3303</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa fa-fax"></i></div>
+              <div class="contact-item-text">
+                <strong>Fax</strong>
+                <span>(508) 943-0903</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <a href="mailto:delraydocs@gmail.com">delraydocs@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-facebook-f"></i></div>
+              <div class="contact-item-text">
+                <strong>Facebook</strong>
+                <a href="https://www.facebook.com/DelrayDocs/" target="_blank" rel="noopener">facebook.com/DelrayDocs</a>
+              </div>
+            </div>
+
+          </div>
+
+          <a href="https://maps.google.com/?q=31+Thompson+Rd,+Webster,+MA+01570" target="_blank" rel="noopener" class="map-btn">
+            <i class="fa fa-map"></i> Get Directions
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA BANNER
+  ============================================================ -->
+  <section id="cta-banner">
+    <div class="container reveal">
+      <span class="section-label" style="color:var(--brown);">Order Today</span>
+      <h2 class="section-title">Hungry? Give Us a Call.</h2>
+      <p>We make it fresh when you order. Pick up in-store or ask about delivery for catering orders.</p>
+      <div class="cta-banner-btns">
+        <a href="tel:5089433303" class="btn btn-dark"><i class="fa fa-phone"></i> (508) 943-3303</a>
+        <a href="mailto:delraydocs@gmail.com" class="btn" style="background:transparent; border:2px solid var(--brown); color:var(--brown);">
+          <i class="fa fa-envelope"></i> delraydocs@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <img src="logo.png" alt="Delray Doc's" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <div class="footer-brand-fallback" style="display:none">DELRAY DOC'S</div>
+          <p>Webster's neighborhood deli since 2014. Fresh sandwiches, native produce, full catering, and a whole lot of heart.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/DelrayDocs/" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="#menu" onclick="switchTab('sandwiches')">Sandwiches</a></li>
+            <li><a href="#menu" onclick="switchTab('salads')">Salads</a></li>
+            <li><a href="#menu" onclick="switchTab('sides')">Cold Sides</a></li>
+            <li><a href="#menu" onclick="switchTab('catering')">Catering Menu</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="https://maps.google.com/?q=31+Thompson+Rd,+Webster,+MA+01570" target="_blank" rel="noopener">31 Thompson Rd</a></li>
+            <li><a href="https://maps.google.com/?q=31+Thompson+Rd,+Webster,+MA+01570" target="_blank" rel="noopener">Webster, MA 01570</a></li>
+            <li><a href="tel:5089433303">(508) 943-3303</a></li>
+            <li><a href="mailto:delraydocs@gmail.com">delraydocs@gmail.com</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Delray Doc's Fruit &amp; Deli. All rights reserved.</span>
+        <span>Made with ♥ in Webster, MA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TIDIO CHATBOT -->
+  <!-- Paste Tidio embed script here -->
+
+  <script>
+    // ============================================================
+    // NAV — scroll behavior + hamburger
+    // ============================================================
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navMenu.classList.toggle('open');
+    });
+
+    // Close menu on link click
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navMenu.classList.remove('open');
+      });
+    });
+
+    // ============================================================
+    // MENU TABS
+    // ============================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      const targetTab = document.querySelector(`[data-tab="${tabId}"]`);
+      const targetPanel = document.getElementById(`panel-${tabId}`);
+      if (targetTab) targetTab.classList.add('active');
+      if (targetPanel) targetPanel.classList.add('active');
+    }
+
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+    });
+
+    // ============================================================
+    // SCROLL REVEAL (Intersection Observer)
+    // ============================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target); // fire once
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // ============================================================
+    // HIGHLIGHT TODAY'S HOURS ROW
+    // ============================================================
+    (function highlightToday() {
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const today = days[new Date().getDay()];
+      document.querySelectorAll('.hours-row').forEach(row => {
+        if (row.querySelector('.day')?.textContent.trim() === today) {
+          row.classList.add('today');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
